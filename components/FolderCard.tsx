@@ -322,7 +322,7 @@ const FolderCard = forwardRef<HTMLButtonElement, FolderCardProps>(
 
             {/* Layer 5: Front content */}
             <div style={{ position: "absolute", inset: 0, zIndex: 5, pointerEvents: "none" }}>
-              {/* GitHub link icon (top-right, visible on hover) */}
+              {/* GitHub link icon (top-right, always visible) */}
               {githubUrl && (
                 <a
                   href={githubUrl}
@@ -343,8 +343,6 @@ const FolderCard = forwardRef<HTMLButtonElement, FolderCardProps>(
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    opacity: 0,
-                    transform: "translateY(-4px)",
                     transition: "all 300ms cubic-bezier(0.2, 0.7, 0.2, 1)",
                     pointerEvents: "auto",
                   }}
@@ -372,7 +370,7 @@ const FolderCard = forwardRef<HTMLButtonElement, FolderCardProps>(
                 </p>
               </div>
 
-              {/* Button */}
+              {/* Eye/Close Button */}
               <div
                 style={{
                   position: "absolute",
@@ -391,8 +389,8 @@ const FolderCard = forwardRef<HTMLButtonElement, FolderCardProps>(
               >
                 {isOpen ? (
                   <svg
-                    width="14"
-                    height="14"
+                    width="16"
+                    height="16"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="var(--ink)"
@@ -405,8 +403,8 @@ const FolderCard = forwardRef<HTMLButtonElement, FolderCardProps>(
                   </svg>
                 ) : (
                   <svg
-                    width="14"
-                    height="14"
+                    width="18"
+                    height="18"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="var(--ink)"
@@ -414,8 +412,8 @@ const FolderCard = forwardRef<HTMLButtonElement, FolderCardProps>(
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
-                    <line x1="7" y1="17" x2="17" y2="7" />
-                    <polyline points="7 7 17 7 17 17" />
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
                   </svg>
                 )}
               </div>

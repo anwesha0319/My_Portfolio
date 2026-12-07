@@ -70,7 +70,6 @@ export const projects = [
       { heading: "What I built", body: "A retrieval-augmented generation system that searches 1,000 historical incidents, finds the closest matches, and uses Google Gemini to produce multi-dimensional risk scores. An explainability panel shows which past incidents shaped each score." },
       { heading: "The result", body: "An assessment now takes about 5 seconds. Because every score points back to the incidents behind it, people stay in control of the final decision." },
     ],
-    note: "Details are limited to what I can share publicly.",
   },
   {
     slug: "medvault",

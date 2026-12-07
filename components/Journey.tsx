@@ -201,13 +201,13 @@ export default function Journey() {
           
           const animation = line.animate(
             [{ strokeDashoffset: `-${totalLength}` }, { strokeDashoffset: "0" }],
-            { duration: 2600, delay: 100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
+            { duration: 3800, delay: 100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
           );
           
           let rafId: number;
           const update = () => {
             if (animation.currentTime !== null && typeof animation.currentTime === "number") {
-              const progress = Math.min(animation.currentTime / 2600, 1);
+              const progress = Math.min(animation.currentTime / 3800, 1);
               setDesktopRevealed(totalLength * progress);
             }
             if (animation.playState === "running") {
@@ -260,13 +260,13 @@ export default function Journey() {
           
           const animation = line.animate(
             [{ strokeDashoffset: `-${totalLength}` }, { strokeDashoffset: "0" }],
-            { duration: 2600, delay: 100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
+            { duration: 3800, delay: 100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
           );
           
           let rafId: number;
           const update = () => {
             if (animation.currentTime !== null && typeof animation.currentTime === "number") {
-              const progress = Math.min(animation.currentTime / 2600, 1);
+              const progress = Math.min(animation.currentTime / 3800, 1);
               setMobileRevealed(totalLength * progress);
             }
             if (animation.playState === "running") {
