@@ -72,8 +72,12 @@ export default function Footer() {
 
           {/* Back to top button */}
           <button
-            onClick={scrollToTop}
-            className="text-sm text-[var(--muted)] hover:text-[var(--lavender)] transition-colors duration-200 self-start lg:self-end"
+            onClick={(e) => {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+            type="button"
+            className="text-sm text-[var(--muted)] hover:text-[var(--lavender)] transition-colors duration-200 self-start lg:self-end cursor-pointer"
             aria-label="Back to top"
           >
             Back to top ↑

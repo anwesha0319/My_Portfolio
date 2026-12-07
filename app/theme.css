@@ -113,6 +113,17 @@ body {
   .folder-button:is(:hover, :focus-visible, [data-folder-state="open"]) .folder-wrapper {
     filter: drop-shadow(0 24px 28px rgba(0, 0, 0, 0.45));
   }
+
+  /* Show GitHub icon on hover */
+  .folder-button:is(:hover, :focus-visible) .github-link {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  .folder-button:is(:hover, :focus-visible) .github-link:hover {
+    background: rgba(185, 165, 255, 0.2) !important;
+    border-color: rgba(185, 165, 255, 0.4) !important;
+  }
 }
 
 /* Touch devices - halfway pose */

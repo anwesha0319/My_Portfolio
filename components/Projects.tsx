@@ -95,6 +95,7 @@ export default function Projects() {
                   stack={project.stack}
                   isOpen={selectedSlug === project.slug}
                   onClick={() => handleFolderClick(project.slug)}
+                  githubUrl={project.href}
                 />
               </div>
             );
