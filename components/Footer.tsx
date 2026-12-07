@@ -21,7 +21,7 @@ export default function Footer() {
         { label: "LinkedIn", href: "https://www.linkedin.com/in/anwesha-chatterjee-567547251" },
         { label: "GitHub", href: "https://github.com/anwesha0319" },
         { label: "X", href: "https://x.com/AnweshaCha42357" },
-        { label: "Instagram", href: "https://www.instagram.com/kya_yaar_anwesha" },
+        
       ],
     },
     {
@@ -59,9 +59,9 @@ export default function Footer() {
             }}
           >
             <p 
-              className="display text-[clamp(2.0rem,8vw,7rem)] font-medium text-[var(--text)]"
+              className="display text-[clamp(2rem,7vw,6rem)] font-medium text-[var(--text)]"
               style={{
-                lineHeight: "0.8",
+                lineHeight: "1.15",
                 letterSpacing: "-0.03em",
                 paddingBottom: "0.1em",
               }}

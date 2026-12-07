@@ -61,6 +61,8 @@ export default function Journey() {
   const [mobileDotDistances, setMobileDotDistances] = useState<number[]>([]);
   const [desktopRevealed, setDesktopRevealed] = useState(0);
   const [mobileRevealed, setMobileRevealed] = useState(0);
+  const [desktopTotalLength, setDesktopTotalLength] = useState(0);
+  const [mobileTotalLength, setMobileTotalLength] = useState(0);
 
   // Measure desktop layout and build path
   useEffect(() => {
@@ -177,15 +179,16 @@ export default function Journey() {
     
     const line = lineRef.current;
     const totalLength = line.getTotalLength();
+    setDesktopTotalLength(totalLength);
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     
-    // Set up dash properties - start with line fully visible
+    // Set up dash properties - hide the line initially
     line.style.strokeDasharray = `${totalLength}`;
-    line.style.strokeDashoffset = "0";
+    line.style.strokeDashoffset = `-${totalLength}`;
     
     if (prefersReducedMotion) {
-      line.style.strokeDashoffset = `${totalLength}`;
-      setDesktopRevealed(0);
+      line.style.strokeDashoffset = "0";
+      setDesktopRevealed(totalLength);
       return;
     }
     
@@ -197,7 +200,7 @@ export default function Journey() {
           hasTriggered = true;
           
           const animation = line.animate(
-            [{ strokeDashoffset: "0" }, { strokeDashoffset: `${totalLength}` }],
+            [{ strokeDashoffset: `-${totalLength}` }, { strokeDashoffset: "0" }],
             { duration: 2600, delay: 100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
           );
           
@@ -205,18 +208,18 @@ export default function Journey() {
           const update = () => {
             if (animation.currentTime !== null && typeof animation.currentTime === "number") {
               const progress = Math.min(animation.currentTime / 2600, 1);
-              setDesktopRevealed(totalLength * (1 - progress));
+              setDesktopRevealed(totalLength * progress);
             }
             if (animation.playState === "running") {
               rafId = requestAnimationFrame(update);
             } else {
-              setDesktopRevealed(0);
+              setDesktopRevealed(totalLength);
             }
           };
           
           rafId = requestAnimationFrame(update);
           animation.onfinish = () => {
-            setDesktopRevealed(0);
+            setDesktopRevealed(totalLength);
             if (rafId) cancelAnimationFrame(rafId);
           };
         }
@@ -235,15 +238,16 @@ export default function Journey() {
     
     const line = mobileLineRef.current;
     const totalLength = line.getTotalLength();
+    setMobileTotalLength(totalLength);
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     
-    // Set up dash properties - start with line fully visible
+    // Set up dash properties - hide the line initially
     line.style.strokeDasharray = `${totalLength}`;
-    line.style.strokeDashoffset = "0";
+    line.style.strokeDashoffset = `-${totalLength}`;
     
     if (prefersReducedMotion) {
-      line.style.strokeDashoffset = `${totalLength}`;
-      setMobileRevealed(0);
+      line.style.strokeDashoffset = "0";
+      setMobileRevealed(totalLength);
       return;
     }
     
@@ -255,7 +259,7 @@ export default function Journey() {
           hasTriggered = true;
           
           const animation = line.animate(
-            [{ strokeDashoffset: "0" }, { strokeDashoffset: `${totalLength}` }],
+            [{ strokeDashoffset: `-${totalLength}` }, { strokeDashoffset: "0" }],
             { duration: 2600, delay: 100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
           );
           
@@ -263,18 +267,18 @@ export default function Journey() {
           const update = () => {
             if (animation.currentTime !== null && typeof animation.currentTime === "number") {
               const progress = Math.min(animation.currentTime / 2600, 1);
-              setMobileRevealed(totalLength * (1 - progress));
+              setMobileRevealed(totalLength * progress);
             }
             if (animation.playState === "running") {
               rafId = requestAnimationFrame(update);
             } else {
-              setMobileRevealed(0);
+              setMobileRevealed(totalLength);
             }
           };
           
           rafId = requestAnimationFrame(update);
           animation.onfinish = () => {
-            setMobileRevealed(0);
+            setMobileRevealed(totalLength);
             if (rafId) cancelAnimationFrame(rafId);
           };
         }
@@ -352,7 +356,7 @@ export default function Journey() {
               const columnWidth = wrapperWidth / journey.length;
               const amplitude = Math.max(22, Math.min(columnWidth * 0.12, 36));
               const marginTop = isHigh ? 0 : 2 * amplitude;
-              const isLit = desktopRevealed <= desktopDotDistances[index];
+              const isLit = desktopRevealed >= (desktopTotalLength - desktopDotDistances[index]) || isCurrent;
               
               return (
                 <li key={index} className="relative flex flex-col items-center text-center px-2" style={{ marginTop: `${marginTop}px` }}>
@@ -419,7 +423,7 @@ export default function Journey() {
         <ol ref={mobileListRef} className="space-y-12">
           {journey.map((item, index) => {
             const isCurrent = index === 0;
-            const isLit = mobileRevealed <= mobileDotDistances[index];
+            const isLit = mobileRevealed >= (mobileTotalLength - mobileDotDistances[index]) || isCurrent;
 
             return (
               <li key={index} className="flex gap-4 relative">
