@@ -179,13 +179,13 @@ export default function Journey() {
     const totalLength = line.getTotalLength();
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     
-    // Set up dash properties
+    // Set up dash properties - start with line fully visible
     line.style.strokeDasharray = `${totalLength}`;
-    line.style.strokeDashoffset = `${totalLength}`;
+    line.style.strokeDashoffset = "0";
     
     if (prefersReducedMotion) {
-      line.style.strokeDashoffset = "0";
-      setDesktopRevealed(totalLength);
+      line.style.strokeDashoffset = `${totalLength}`;
+      setDesktopRevealed(0);
       return;
     }
     
@@ -197,7 +197,7 @@ export default function Journey() {
           hasTriggered = true;
           
           const animation = line.animate(
-            [{ strokeDashoffset: `${totalLength}` }, { strokeDashoffset: "0" }],
+            [{ strokeDashoffset: "0" }, { strokeDashoffset: `${totalLength}` }],
             { duration: 2600, delay: 100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
           );
           
@@ -205,18 +205,18 @@ export default function Journey() {
           const update = () => {
             if (animation.currentTime !== null && typeof animation.currentTime === "number") {
               const progress = Math.min(animation.currentTime / 2600, 1);
-              setDesktopRevealed(totalLength * progress);
+              setDesktopRevealed(totalLength * (1 - progress));
             }
             if (animation.playState === "running") {
               rafId = requestAnimationFrame(update);
             } else {
-              setDesktopRevealed(totalLength);
+              setDesktopRevealed(0);
             }
           };
           
           rafId = requestAnimationFrame(update);
           animation.onfinish = () => {
-            setDesktopRevealed(totalLength);
+            setDesktopRevealed(0);
             if (rafId) cancelAnimationFrame(rafId);
           };
         }
@@ -237,13 +237,13 @@ export default function Journey() {
     const totalLength = line.getTotalLength();
     const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     
-    // Set up dash properties
+    // Set up dash properties - start with line fully visible
     line.style.strokeDasharray = `${totalLength}`;
-    line.style.strokeDashoffset = `${totalLength}`;
+    line.style.strokeDashoffset = "0";
     
     if (prefersReducedMotion) {
-      line.style.strokeDashoffset = "0";
-      setMobileRevealed(totalLength);
+      line.style.strokeDashoffset = `${totalLength}`;
+      setMobileRevealed(0);
       return;
     }
     
@@ -255,7 +255,7 @@ export default function Journey() {
           hasTriggered = true;
           
           const animation = line.animate(
-            [{ strokeDashoffset: `${totalLength}` }, { strokeDashoffset: "0" }],
+            [{ strokeDashoffset: "0" }, { strokeDashoffset: `${totalLength}` }],
             { duration: 2600, delay: 100, easing: "cubic-bezier(0.45, 0, 0.25, 1)", fill: "forwards" }
           );
           
@@ -263,18 +263,18 @@ export default function Journey() {
           const update = () => {
             if (animation.currentTime !== null && typeof animation.currentTime === "number") {
               const progress = Math.min(animation.currentTime / 2600, 1);
-              setMobileRevealed(totalLength * progress);
+              setMobileRevealed(totalLength * (1 - progress));
             }
             if (animation.playState === "running") {
               rafId = requestAnimationFrame(update);
             } else {
-              setMobileRevealed(totalLength);
+              setMobileRevealed(0);
             }
           };
           
           rafId = requestAnimationFrame(update);
           animation.onfinish = () => {
-            setMobileRevealed(totalLength);
+            setMobileRevealed(0);
             if (rafId) cancelAnimationFrame(rafId);
           };
         }
@@ -352,7 +352,7 @@ export default function Journey() {
               const columnWidth = wrapperWidth / journey.length;
               const amplitude = Math.max(22, Math.min(columnWidth * 0.12, 36));
               const marginTop = isHigh ? 0 : 2 * amplitude;
-              const isLit = desktopRevealed >= desktopDotDistances[index];
+              const isLit = desktopRevealed <= desktopDotDistances[index];
               
               return (
                 <li key={index} className="relative flex flex-col items-center text-center px-2" style={{ marginTop: `${marginTop}px` }}>
@@ -419,7 +419,7 @@ export default function Journey() {
         <ol ref={mobileListRef} className="space-y-12">
           {journey.map((item, index) => {
             const isCurrent = index === 0;
-            const isLit = mobileRevealed >= mobileDotDistances[index];
+            const isLit = mobileRevealed <= mobileDotDistances[index];
 
             return (
               <li key={index} className="flex gap-4 relative">
